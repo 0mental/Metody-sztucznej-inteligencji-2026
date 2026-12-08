@@ -21,15 +21,15 @@ W Etapie 1 skrypt zakończył się kodem `0`, zapisał nowy raport i wypisał `M
 
 ## 3. Który fragment dokumentacji lub kodu wyjaśniłeś?
 
-W [wierszu 29 `describe_data.py`](project/describe_data.py#L29) instrukcja `counts[row["label"]] += 1` wybiera licznik odpowiadający etykiecie wiadomości i zwiększa go o jeden. Oba liczniki zaczynają od zera. W [wierszu 37](project/describe_data.py#L37) `sum(counts.values())` dodaje wartości liczników, aby wyznaczyć `total_messages`.
+W [wierszu 29 `describe_data.py`](project/describe_data.py#L29) program sprawdza, czy wiadomość ma etykietę `ham` czy `spam`, i zwiększa odpowiedni licznik o 1. W [wierszu 37](project/describe_data.py#L37) sumuje oba liczniki, żeby obliczyć liczbę wszystkich wiadomości.
 
-Dla przykładu `ham`, `spam`, `ham` liczniki (`ham`, `spam`) wynoszą po kolejnych wiadomościach `(1, 0)`, `(1, 1)` i `(2, 1)`. Po zmianie trzeciej etykiety na `spam` przewidziałem **1 `ham`, 2 `spam` i 3 wiadomości łącznie**. Sprawdziliśmy to na podstawie kodu. Ostatnia wiadomość zwiększa licznik `spam`, a suma obu liczników to `1 + 2 = 3`.
+Dla przykładu `ham`, `spam`, `ham` moje przewidywanie po zmianie trzeciej etykiety na `spam` to **1 `ham` i 2 `spam`**. Liczba wszystkich wiadomości pozostanie równa 3. Sprawdziliśmy to w kodzie, śledząc, który licznik zwiększa się dla każdej z trzech wiadomości.
 
 ## 4. Jak uruchomiono gotowy test, jaki był wynik i czego dotyczyło sprawdzenie?
 
 Po błędzie launchera `py -3` agent wykonał w katalogu `lab1/project` polecenie `python -m unittest discover -s tests -v`. Wynik to **1 test, `OK`, kod zakończenia `0`**.
 
-Test uruchomił skrypt na `tests/fixtures/messages.csv` z trzema syntetycznymi wiadomościami. Sprawdził kod zakończenia skryptu, utworzenie i odczyt raportu JSON, ścieżkę wejściową oraz oczekiwane wartości **3 wiadomości, 2 `ham`, 1 `spam`**. Własny raport testu powstał w katalogu tymczasowym, więc test był niezależny od `results/exercise-summary.json`.
+Test sprawdzał działanie programu na trzech osobnych wiadomościach z pliku `tests/fixtures/messages.csv`. Z góry było wiadomo, że powinien uzyskać **3 wiadomości, w tym 2 `ham` i 1 `spam`**. Test porównał zapisany wynik z oczekiwanym i zakończył się poprawnie. Aktualność `results/exercise-summary.json` trzeba było sprawdzić osobno, ponieważ test korzystał z innych danych i tworzył własny raport.
 
 ## 5. Jaką etykietę zmieniono w Etapie 2 i jak porównano wyniki?
 
